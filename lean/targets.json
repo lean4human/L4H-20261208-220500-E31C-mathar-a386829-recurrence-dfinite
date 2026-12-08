@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-220500-E31C-mathar-a386829-recurrence-dfinite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n$, define\n\n$$a(n)=\\sum_{k=0}^{n}3^k2^{n-k}\\binom{2n+1}{k}\\binom{2n-k}{n-k}.$$\n\nProve both assertions in Richard J. Mathar’s conjecture. For every natural number $n\\ge 2$, the sequence satisfies\n\n$$2n\\,a(n)+(20-31n)a(n-1)+90(1-2n)a(n-2)=0.$$\n\nThe ordinary formal generating series $A(z)=\\sum_{n\\ge 0}a(n)z^n\\in\\mathbb Q[[z]]$ is D-finite. That is, there exist a natural number $r$ and polynomials $p_0,\\ldots,p_r\\in\\mathbb Q[z]$, at least one of which is nonzero, such that\n\n$$\\sum_{j=0}^{r}p_j(z)A^{(j)}(z)=0.$$",
+          "title": "Mathar’s recurrence and D-finiteness conjecture for OEIS A386829",
+          "value": "The recurrence determines all terms from the first two values. A polynomial differential equation describes the ordinary generating series coefficient by coefficient."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n$，定义\n\n$$a(n)=\\sum_{k=0}^{n}3^k2^{n-k}\\binom{2n+1}{k}\\binom{2n-k}{n-k}.$$\n\n证明 Richard J. Mathar 猜想的两项断言。对所有自然数 $n\\ge 2$，该数列满足\n\n$$2n\\,a(n)+(20-31n)a(n-1)+90(1-2n)a(n-2)=0.$$\n\n普通形式生成级数 $A(z)=\\sum_{n\\ge 0}a(n)z^n\\in\\mathbb Q[[z]]$ 是 D-有限的。也就是说，存在自然数 $r$ 和多项式 $p_0,\\ldots,p_r\\in\\mathbb Q[z]$，其中至少一个非零，并且\n\n$$\\sum_{j=0}^{r}p_j(z)A^{(j)}(z)=0.$$",
+          "title": "Mathar 关于 OEIS A386829 的递推与 D-有限性猜想",
+          "value": "前两项和该递推式确定数列的全部项。多项式系数微分方程刻画其普通形式生成级数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Richard J. Mathar"
+        ],
+        "locator": "OEIS A386829, approved revision 12 (November 2, 2026), %F, line 10. See %N for the defining sum and %O for the offset.",
+        "path": "README.md",
+        "prior_credit": "Seiichi Manyama entered A386829 and its defining sum. In a note dated December 4, 2026, Richard J. Mathar derives the recurrence (Section 5, equation (26)) from the alternative binomial sum in equation (1). A finite binomial transformation identifies the two sums. The polynomial recurrence implies ordinary formal D-finiteness. The pinned TrureTuring theorem formalizes both clauses from the original sum.",
+        "revision": "37b6e5f328c7d460f0e8d1aac694575629ad93a6",
+        "sha256": "be6115d26cc62c95a2cc6e7a8204e9fd89499b82a5aca80aaab24f93f749a9cb"
+      },
+      "state": "preparing",
+      "target_digest": "28a9a086d8e4cfcfb58279b641fd3073863e9c5dc448bf8d125376a5396de72c"
+    }
+  }
 }
