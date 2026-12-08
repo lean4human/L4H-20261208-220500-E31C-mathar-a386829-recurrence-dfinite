@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n$, define\n\n$$a(n)=\\sum_{k=0}^{n}3^k2^{n-k}\\binom{2n+1}{k}\\binom{2n-k}{n-k}.$$",
+      "id": "literal-sum",
+      "lean_fragment": "def A386829.a (n : ℕ) : ℤ :=\n  ∑ k ∈ Finset.range (n + 1), (3 : ℤ) ^ k * 2 ^ (n - k) *\n    ((2 * n + 1).choose k : ℤ) * ((2 * n - k).choose (n - k) : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove both assertions in Richard J. Mathar’s conjecture. For every natural number $n\\ge 2$, the sequence satisfies\n\n$$2n\\,a(n)+(20-31n)a(n-1)+90(1-2n)a(n-2)=0.$$",
+      "id": "recurrence",
+      "lean_fragment": "(∀ n : ℕ, 2 ≤ n →\n    2 * (n : ℤ) * A386829.a n + (20 - 31 * (n : ℤ)) * A386829.a (n - 1) +\n      90 * (1 - 2 * (n : ℤ)) * A386829.a (n - 2) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary formal generating series $A(z)=\\sum_{n\\ge 0}a(n)z^n\\in\\mathbb Q[[z]]$ is D-finite. That is, there exist a natural number $r$ and polynomials $p_0,\\ldots,p_r\\in\\mathbb Q[z]$, at least one of which is nonzero, such that",
+      "id": "ordinary-series",
+      "lean_fragment": "noncomputable def A386829.series : PowerSeries ℚ :=\n  PowerSeries.mk fun n => (A386829.a n : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The ordinary formal generating series $A(z)=\\sum_{n\\ge 0}a(n)z^n\\in\\mathbb Q[[z]]$ is D-finite. That is, there exist a natural number $r$ and polynomials $p_0,\\ldots,p_r\\in\\mathbb Q[z]$, at least one of which is nonzero, such that\n\n$$\\sum_{j=0}^{r}p_j(z)A^{(j)}(z)=0.$$",
+      "id": "differential-equation",
+      "lean_fragment": "(∃ r : ℕ, ∃ p : ℕ → Polynomial ℚ,\n    (∃ j ∈ Finset.range (r + 1), p j ≠ 0) ∧\n    ∑ j ∈ Finset.range (r + 1), (p j : PowerSeries ℚ) *\n      (PowerSeries.derivative (R := ℚ))^[j] A386829.series = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-37b6e5f328c7d460f0e8d1aac694575629ad93a6",
+  "reading": {
+    "en": {
+      "contribution": "The proposition joins the exact recurrence at every natural index from 2 onward with the existence of a nonzero differential operator for the full rational formal series of the literal sum.",
+      "credit": "Seiichi Manyama entered A386829 and its defining sum. Richard J. Mathar proposed the recurrence and D-finiteness in November 2026 and derived the recurrence in his December 2026 note. The pinned TrureTuring declaration formalizes the two claims.",
+      "motivation": "The two-term lag recurrence would determine the entire integer sequence from its first two coefficients. D-finiteness asks for a homogeneous polynomial differential equation for its ordinary generating series.",
+      "statement": "For each natural number $n$, define\n\n$$a(n)=\\sum_{k=0}^{n}3^k2^{n-k}\\binom{2n+1}{k}\\binom{2n-k}{n-k}.$$\n\nProve both assertions in Richard J. Mathar’s conjecture. For every natural number $n\\ge 2$, the sequence satisfies\n\n$$2n\\,a(n)+(20-31n)a(n-1)+90(1-2n)a(n-2)=0.$$\n\nThe ordinary formal generating series $A(z)=\\sum_{n\\ge 0}a(n)z^n\\in\\mathbb Q[[z]]$ is D-finite. That is, there exist a natural number $r$ and polynomials $p_0,\\ldots,p_r\\in\\mathbb Q[z]$, at least one of which is nonzero, such that\n\n$$\\sum_{j=0}^{r}p_j(z)A^{(j)}(z)=0.$$",
+      "title": "Mathar’s recurrence and D-finiteness conjecture for OEIS A386829"
+    },
+    "zh": {
+      "contribution": "题目同时要求从自然下标 2 起逐项成立的原递推式，以及对原求和式的整个有理形式级数存在非零微分算子。",
+      "credit": "Seiichi Manyama 登记了 A386829 及其定义求和式。Richard J. Mathar 于 2026 年 11 月提出递推与 D-有限性猜想，同年 12 月给出递推推导。固定的 TrureTuring 声明形式化证明了两项结论。",
+      "motivation": "这条递推式与前两项确定整个整数数列。D-有限性要求普通生成级数满足齐次多项式系数微分方程。",
+      "statement": "对每个自然数 $n$，定义\n\n$$a(n)=\\sum_{k=0}^{n}3^k2^{n-k}\\binom{2n+1}{k}\\binom{2n-k}{n-k}.$$\n\n证明 Richard J. Mathar 猜想的两项断言。对所有自然数 $n\\ge 2$，该数列满足\n\n$$2n\\,a(n)+(20-31n)a(n-1)+90(1-2n)a(n-2)=0.$$\n\n普通形式生成级数 $A(z)=\\sum_{n\\ge 0}a(n)z^n\\in\\mathbb Q[[z]]$ 是 D-有限的。也就是说，存在自然数 $r$ 和多项式 $p_0,\\ldots,p_r\\in\\mathbb Q[z]$，其中至少一个非零，并且\n\n$$\\sum_{j=0}^{r}p_j(z)A^{(j)}(z)=0.$$",
+      "title": "Mathar 关于 OEIS A386829 的递推与 D-有限性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-220500-E31C-mathar-a386829-recurrence-dfinite",
+  "review_scope": {
+    "boundary_cases": "The sum starts with a(0) = 1 and includes both endpoints. The recurrence includes n = 2, where the lagged terms exist. The differential operator includes derivative order zero.",
+    "correspondence": {
+      "conclusion": "Both the exact integer recurrence and D-finiteness of the series from that sum hold.",
+      "correspondence": "Finset.range (n + 1) supplies exactly the inclusive finite sum. The recurrence uses integer coefficients and the two natural lagged indices. A polynomial list through order r extends to a function on natural numbers, and restricting such a function to Finset.range (r + 1) recovers the list. Nonvanishing of some listed polynomial and the homogeneous formal equation are preserved in both directions.",
+      "definitions": "The %N line defines a(n) by a finite binomial sum including k = 0 and k = n. %O gives the zero offset. The ordinary formal series has coefficient a(n) cast to ℚ at each natural index.",
+      "hypotheses": "The defining sum uses natural indices. For the recurrence n ≥ 2 makes both lagged indices available. The series and coefficient polynomials use rational coefficients.",
+      "reviewer": "site-review-yOo-aYsxxhgmfandyj2kM0qwe2AJVL31gFKTFAK0U2I",
+      "scope": "The single A386829 FORMULA conjecture in revision 12 asserts both clauses. Other FORMULA lines give identities. Revision 14 gives later evidence for the same conjecture. The neighboring OEIS problems use separate sequences.",
+      "source_statement": "OEIS A386829, approved revision 12 of November 2, 2026, %F line 10, 'Conjecture D-finite with recurrence 2*n*a(n) +(-31*n+20)*a(n-1) +90*(-2*n+1)*a(n-2)=0.'"
+    },
+    "dependencies": "The pinned OEIS export provides the formula, conjecture and offset. The frozen Lean uses Nat.choose, finite sums, PowerSeries.mk and Mathlib's formal derivative. The later PDF and TrureTuring theorem provide proof evidence.",
+    "domains": "Natural indices and powers, integer sequence and recurrence, rational ordinary formal power series, and rational polynomial coefficients.",
+    "nonvacuity": "The literal initial values are 1, 13 and 204. The proof gives an annihilator with a nonzero coefficient of the second derivative.",
+    "preparer": "site-publication-37b6e5f328c7d460f0e8d1aac694575629ad93a6",
+    "reviewer": "site-review-yOo-aYsxxhgmfandyj2kM0qwe2AJVL31gFKTFAK0U2I",
+    "source_sha256": "be6115d26cc62c95a2cc6e7a8204e9fd89499b82a5aca80aaab24f93f749a9cb",
+    "target_digest": "28a9a086d8e4cfcfb58279b641fd3073863e9c5dc448bf8d125376a5396de72c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Richard J. Mathar"
+    ],
+    "locator": "OEIS A386829, approved revision 12 (November 2, 2026), %F, line 10. See %N for the defining sum and %O for the offset.",
+    "path": "README.md",
+    "prior_credit": "Seiichi Manyama entered A386829 and its defining sum. In a note dated December 4, 2026, Richard J. Mathar derives the recurrence (Section 5, equation (26)) from the alternative binomial sum in equation (1). A finite binomial transformation identifies the two sums. The polynomial recurrence implies ordinary formal D-finiteness. The pinned TrureTuring theorem formalizes both clauses from the original sum.",
+    "revision": "37b6e5f328c7d460f0e8d1aac694575629ad93a6",
+    "sha256": "be6115d26cc62c95a2cc6e7a8204e9fd89499b82a5aca80aaab24f93f749a9cb"
+  },
+  "source_digest": "be6115d26cc62c95a2cc6e7a8204e9fd89499b82a5aca80aaab24f93f749a9cb",
+  "sources": {
+    "README.md": {
+      "sha256": "be6115d26cc62c95a2cc6e7a8204e9fd89499b82a5aca80aaab24f93f749a9cb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Choose.Basic\nimport Mathlib.RingTheory.PowerSeries.Derivative\n\nopen scoped BigOperators\n\n/-- The inclusive binomial sum in the definition of OEIS A386829. -/\ndef A386829.a (n : ℕ) : ℤ :=\n  ∑ k ∈ Finset.range (n + 1), (3 : ℤ) ^ k * 2 ^ (n - k) *\n    ((2 * n + 1).choose k : ℤ) * ((2 * n - k).choose (n - k) : ℤ)\n\n/-- The ordinary formal generating series of the integer sequence. -/\nnoncomputable def A386829.series : PowerSeries ℚ :=\n  PowerSeries.mk fun n => (A386829.a n : ℚ)\n\n/-- Mathar's recurrence and D-finiteness conjecture for OEIS A386829. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 2 ≤ n →\n    2 * (n : ℤ) * A386829.a n + (20 - 31 * (n : ℤ)) * A386829.a (n - 1) +\n      90 * (1 - 2 * (n : ℤ)) * A386829.a (n - 2) = 0) ∧\n  (∃ r : ℕ, ∃ p : ℕ → Polynomial ℚ,\n    (∃ j ∈ Finset.range (r + 1), p j ≠ 0) ∧\n    ∑ j ∈ Finset.range (r + 1), (p j : PowerSeries ℚ) *\n      (PowerSeries.derivative (R := ℚ))^[j] A386829.series = 0)\n",
+    "state": "preparing",
+    "target_digest": "28a9a086d8e4cfcfb58279b641fd3073863e9c5dc448bf8d125376a5396de72c"
+  },
+  "target_id": "proposition"
+}
