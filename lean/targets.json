@@ -24,6 +24,30 @@
           "value": "前两项和该递推式确定数列的全部项。多项式系数微分方程刻画其普通形式生成级数。"
         }
       },
+      "review": {
+        "boundary_cases": "The sum starts with a(0) = 1 and includes both endpoints. The recurrence includes n = 2, where the lagged terms exist. The differential operator includes derivative order zero.",
+        "correspondence": {
+          "conclusion": "Both the exact integer recurrence and D-finiteness of the series from that sum hold.",
+          "correspondence": "Finset.range (n + 1) supplies exactly the inclusive finite sum. The recurrence uses integer coefficients and the two natural lagged indices. A polynomial list through order r extends to a function on natural numbers, and restricting such a function to Finset.range (r + 1) recovers the list. Nonvanishing of some listed polynomial and the homogeneous formal equation are preserved in both directions.",
+          "definitions": "The %N line defines a(n) by a finite binomial sum including k = 0 and k = n. %O gives the zero offset. The ordinary formal series has coefficient a(n) cast to ℚ at each natural index.",
+          "hypotheses": "The defining sum uses natural indices. For the recurrence n ≥ 2 makes both lagged indices available. The series and coefficient polynomials use rational coefficients.",
+          "reviewer": "site-review-yOo-aYsxxhgmfandyj2kM0qwe2AJVL31gFKTFAK0U2I",
+          "scope": "The single A386829 FORMULA conjecture in revision 12 asserts both clauses. Other FORMULA lines give identities. Revision 14 gives later evidence for the same conjecture. The neighboring OEIS problems use separate sequences.",
+          "source_statement": "OEIS A386829, approved revision 12 of November 2, 2026, %F line 10, 'Conjecture D-finite with recurrence 2*n*a(n) +(-31*n+20)*a(n-1) +90*(-2*n+1)*a(n-2)=0.'"
+        },
+        "dependencies": "The pinned OEIS export provides the formula, conjecture and offset. The frozen Lean uses Nat.choose, finite sums, PowerSeries.mk and Mathlib's formal derivative. The later PDF and TrureTuring theorem provide proof evidence.",
+        "domains": "Natural indices and powers, integer sequence and recurrence, rational ordinary formal power series, and rational polynomial coefficients.",
+        "evidence": {
+          "audit_sha256": "d6f9d550b0c3d2089976ef808d906c8da9b1ca140fb54e839abcb5da88c7f57e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6c0a6a8789adb73d48012f85787d71eff828cbc013d3c3998f77305d4d02c541"
+        },
+        "nonvacuity": "The literal initial values are 1, 13 and 204. The proof gives an annihilator with a nonzero coefficient of the second derivative.",
+        "preparer": "site-publication-37b6e5f328c7d460f0e8d1aac694575629ad93a6",
+        "reviewer": "site-review-yOo-aYsxxhgmfandyj2kM0qwe2AJVL31gFKTFAK0U2I",
+        "source_sha256": "be6115d26cc62c95a2cc6e7a8204e9fd89499b82a5aca80aaab24f93f749a9cb",
+        "target_digest": "28a9a086d8e4cfcfb58279b641fd3073863e9c5dc448bf8d125376a5396de72c"
+      },
       "source": {
         "authors": [
           "Richard J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "37b6e5f328c7d460f0e8d1aac694575629ad93a6",
         "sha256": "be6115d26cc62c95a2cc6e7a8204e9fd89499b82a5aca80aaab24f93f749a9cb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "28a9a086d8e4cfcfb58279b641fd3073863e9c5dc448bf8d125376a5396de72c"
     }
   }
