@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both endpoints are included. At n = 0 the sum is the single term 1.",
+      "clause": "literal-sum",
+      "conclusion": "A386829.a is the literal sequence in %N, with offset zero from %O.",
+      "definitions": "Finset.range (n + 1) lists the inclusive interval. The two Nat.choose values are cast to ℤ and multiplied by the integer powers of 3 and 2.",
+      "dependencies": "OEIS A386829 revision 12, %N line 5, %o line 11 and %O line 15.",
+      "hypotheses": "The arguments and exponents use natural subtraction. Membership gives k ≤ n, hence also k ≤ 2n.",
+      "nonvacuity": "The sum gives a(0) = 1, a(1) = 13 and a(2) = 204.",
+      "quantifiers": "The defining sum is evaluated for each n : ℕ and each k from 0 through n.",
+      "scope_and_credit": "Seiichi Manyama entered the sequence and its definition on August 5, 2025.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2 the three terms give 816 − 546 − 270 = 0.",
+      "clause": "recurrence",
+      "conclusion": "The integer left hand side with coefficients 2n, 20−31n and 90(1−2n) equals zero.",
+      "definitions": "The three terms use A386829.a at n, n − 1 and n − 2. Their coefficients use the integer image of n.",
+      "dependencies": "OEIS A386829 revision 12 %F, line 10, with the defining sum and offset.",
+      "hypotheses": "With offset zero, n ≥ 2 is precisely the range where all three indices are defined.",
+      "nonvacuity": "Every n ≥ 2 is included. The leading coefficient 2n is nonzero throughout that range.",
+      "quantifiers": "The recurrence is asserted for every n : ℕ with 2 ≤ n.",
+      "scope_and_credit": "Richard J. Mathar proposed the recurrence on November 2, 2026. His December 4 note derives it from the alternative sum in equation (1).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient of z^0 is a(0) = 1.",
+      "clause": "ordinary-series",
+      "conclusion": "D-finiteness addresses the full coefficient family of that same sequence.",
+      "definitions": "The coefficient of z^n is the rational cast of A386829.a n. This is the ordinary generating series.",
+      "dependencies": "The sequence from %N and %O gives the ordinary formal generating series for the D-finite claim in %F.",
+      "hypotheses": "The defining sum and offset fix the coefficient family starting with a(0) = 1.",
+      "nonvacuity": "Each n contributes its unscaled coefficient, including n = 0.",
+      "quantifiers": "PowerSeries.mk sets the coefficient at every n : ℕ.",
+      "scope_and_credit": "Mathar's D-finite assertion concerns Manyama's sequence. The manuscript spells out its ordinary formal series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index j = 0 uses A itself. The condition on p j excludes the zero differential operator.",
+      "clause": "differential-equation",
+      "conclusion": "The finite polynomial linear combination of A and its iterated derivatives equals zero as a formal power series.",
+      "definitions": "A function ℕ → Polynomial ℚ supplies the coefficients. Only the indices in Finset.range (r + 1) are used. Function.iterate applies the formal derivative j times.",
+      "dependencies": "OEIS A386829 revision 12 %F specifies D-finiteness. A polynomial-coefficient homogeneous formal differential equation gives its standard meaning.",
+      "hypotheses": "The coefficient polynomials lie in ℚ[z] and enter ℚ[[z]] by the canonical inclusion.",
+      "nonvacuity": "The pinned proof supplies r = 2 and p₂ = 2−31z−180z², whose constant coefficient is 2.",
+      "quantifiers": "There exist r : ℕ and polynomial coefficients indexed from 0 through r. At least one coefficient in this interval is nonzero.",
+      "scope_and_credit": "Mathar's conjecture contains this clause. The TrureTuring result exhibits a nonzero homogeneous operator for the literal series.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6c0a6a8789adb73d48012f85787d71eff828cbc013d3c3998f77305d4d02c541",
+  "repository": "lean4human/L4H-20261208-220500-E31C-mathar-a386829-recurrence-dfinite",
+  "reviewer_operation": "site-review-yOo-aYsxxhgmfandyj2kM0qwe2AJVL31gFKTFAK0U2I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Revision 11 introduced the conjecture under Mathar's signature, and revision 12 approved it. The %N formula and the %O offset specify all data of Manyama's sequence. The frozen bilingual statements and Lean use precisely this finite inclusive sum and all recurrence coefficients from %F. The source leaves the onset implicit, and the three available nonnegative indices give n ≥ 2. The ordinary series uses a(n) as its nth coefficient. A finite nonzero list of rational coefficient polynomials is equivalent to the Lean existential over r and a function restricted to indices 0 through r. Revision 14 links Mathar's equation (26) for the alternative binomial sum, which expansion of (2+3)^k, finite summation and index reversal identify with the literal sum. Formal coefficient comparison and differentiation give the D-finite conclusion. The exact pinned TrureTuring declaration proves both clauses for the original sum, and the solution compiles against the frozen target.",
+  "source_digest": "be6115d26cc62c95a2cc6e7a8204e9fd89499b82a5aca80aaab24f93f749a9cb",
+  "target_id": "proposition"
+}
